@@ -337,7 +337,20 @@ Application-specific memory:
   The optional MoltenVK legacy descriptor-copy patch has a native numeric
   regression and an offline game trial, while the earlier official-match
   GPU page fault remains unresolved. Do not turn those witnesses into an
-  all-match stability or sustained 40-FPS claim. See
+  all-match stability or sustained 40-FPS claim. The December 12 evening
+  trace additionally confirmed a cached texture view was registered, removed
+  inside `MVKImageViewPlane::getMTLTexture`, then used by a stale descriptor.
+  Parent/root/IOSurface introspection is not the source identity of a heap
+  alias view. The optional driver now retains the exact source passed to view
+  creation and uses that source as its cache key. Native M1 replay: the old
+  driver replaced a valid 3D-to-2D-array view 100/100 times; the corrected
+  driver replaced it 0/100 times, with 1024/1024 GPU-readback bytes correct.
+  That exact driver is installed in the optional M2 runtime; a subsequent
+  official-map load stayed alive but returned a Steam connection dialog.
+  This is a proven view-cache fix, not whole-match acceptance. Trial cleanup
+  must restore only temporary observers to the latest verified functional
+  runtime, and a successful new artifact must be promoted and hash checked
+  before calling it deployed. See
   `docs/evidence/ipad14-5-cs2-native-20261206/README.md`.
 - VS Code/Electron has exact adapters for address-space/JIT/W^X constraints,
   GPU rendering, audio and lifecycle. The current Code Mode host V8 crash is
