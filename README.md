@@ -366,3 +366,8 @@ a macOS rootfs, commercial app assets, or game data.
 - [zhuowei/iOS-run-macOS-executables-tools](https://github.com/zhuowei/iOS-run-macOS-executables-tools)
 - [SongXiaoXi/Reductant](https://github.com/SongXiaoXi/Reductant)
 - [Asahi Linux](https://asahilinux.org/)
+
+The optional CS2 driver source, pinned manifest and prepare/build entry point
+are in [ports/cs2/moltenvk](ports/cs2/moltenvk/README.md). This research profile
+is separate from the normal macPad build; its dated evidence records the
+remaining runtime limits.
